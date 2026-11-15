@@ -1,7 +1,14 @@
 import{test,expect} from '@playwright/test';
 
+// Import keyword is used to bring in modules, classes, or specific elements from another file or module in JavaScript.
+// So we import URLs class into the test script This allows us to access and use the static properties 
+// defined in the URLs class within our current file.
+import {URLs} from '../../Common/Urls';
+console.log(URLs.pageLinkHomePage);
+
 // Load the variables from the .env file into process.env
-require('dotenv').config();
+import dotenv from 'dotenv';
+dotenv.config();
 
 // Purchase flow using valid data in the payment screen
 test.only('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
@@ -16,10 +23,7 @@ test.only('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
   });
 
   // Open the Testing 101 website and wait for the HTML document to load
-  await page.goto('https://www.testing101.net/', {
-    waitUntil: 'domcontentloaded',
-    timeout: 30000
-  });
+  await page.goto(URLs.pageLinkHomePage, {waitUntil: 'domcontentloaded',timeout: 30000});
 
   // Zoom the webpage out to approximately 80 percent
    await page.evaluate(() => {
@@ -472,5 +476,5 @@ await page.locator('xpath=//a[@class="Rs3riP" and text()="Continue Browsing"]').
 
 // Verify that the customer is redirected to the home page and the main page title is visible
 await expect(page.locator('xpath=//a//span[@class="wixui-rich-text__text" and text()="Software Testing 101"]')).toBeVisible();
-
+ 
 });

@@ -1,6 +1,10 @@
 const { test, expect } = require('@playwright/test');
 // here we import the nesseccary function that allow us to run our tests
 
+// Import keyword is used to bring in modules, classes, or specific elements from another file or module in JavaScript.
+// Syntax compatable with require
+const {URLs} = require ('../../Common/Urls'); 
+
 // we can replace it by the following syntax
 // import{test, expect} from '@playwright/test';
 
@@ -10,14 +14,18 @@ const { test, expect } = require('@playwright/test');
 // ensuring that the actions carried out have produced the anticipated outcome.
 
 // Load the variables from the .env file into process.env
-require('dotenv').config();
+ require('dotenv').config();
 
-// Login with Valid credentials (Email/Password)
+
+// 1- Login with Valid credentials (Email/Password)
 
 test('Login With Valid Credentials', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  // await page.goto('https://www.testing101.net/');
+
+  // Specify the class name from where we are importing the URL and the static property name. POM
+  await page.goto(URLs.pageLinkHomePage );
 
   // Read the Testing 101 password from the .env file
   // const CAN'T be reassign once it initialized
@@ -72,12 +80,13 @@ console.log('Test passed: Login with valid creadentials was successful.');
   // await page.pause()
 });
 
-
+// 2- Login with empty fields (Email/Password)
 
 test('Login With Empty Fields', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  // await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
   // Add 5 Sec of wait to ensure that the web page loads
   await page.waitForTimeout(5000);
@@ -108,13 +117,14 @@ console.log('Test passed: Login With Empty Fields TC is Passed.');
 });
 
 
+// 3- Login with (empty Email/ valid Password) 
 
 test('Login With Empty Email and Correct Password', async ({ page }) => {
   
   // The password was loaded previously in TC1
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
     // Read the Testing 101 password from the .env file
 const password = process.env.LOGIN_PASSWORD;
@@ -155,11 +165,12 @@ console.log('Test passed: Login With Empty Email TC is Passed.');
   //await page.pause()
 });
 
+// 4- Login with (correct Email/ empty Password) 
 
 test('Login With Empty Password and correct email', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
   // Read the Testing 101 email from the .env file
  const valid_email = process.env.Login_Valid_EMAIL;
@@ -198,12 +209,12 @@ await expect(page.getByText('Make sure you enter a password.')).toBeVisible();
   // await page.pause()
 });
 
-
+// 5- Login with (invalid Email format - Correct Password) 
 
 test('Login With Invalid Email format and correct Password', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
     // Read the Testing 101 password from the .env file
 const password = process.env.LOGIN_PASSWORD;
@@ -257,11 +268,12 @@ console.log('Test passed: Login With Invalid Email TC is Passed.');
 });
 
 
+// 6- Login with (Valid Email/ Incorrect Password) 
 
 test('Login With Incorrect password and valid email', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
   // Read the Testing 101 password from the .env file
 const invalid_password = process.env.Login_Invalid_PASSWORD;
@@ -313,11 +325,12 @@ console.log('Test passed: Login With Wrong password TC is Passed.');
 });
 
 
+// 7- Login with (Non-Exist Email / valid Password) 
 
 test('Login With Non-Existent Email and correct Password', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
+  await page.goto(URLs.pageLinkHomePage);
 
     // Read the Testing 101 password from the .env file
 const password = process.env.LOGIN_PASSWORD;

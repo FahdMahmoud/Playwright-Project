@@ -1,7 +1,12 @@
-const { test, expect } = require('@playwright/test');
+import{test,expect} from '@playwright/test';
+
+// Import keyword is used to bring in modules, classes, or specific elements from another file or module in JavaScript.
+import {URLs} from '../../Common/Urls';
 
 // Load the variables from the .env file into process.env
-require('dotenv').config();
+// require('dotenv').config();
+import dotenv from 'dotenv';
+dotenv.config();
 
 test('Add a new address in my account', async ({ page }) => {
 
@@ -9,9 +14,8 @@ test('Add a new address in my account', async ({ page }) => {
   test.setTimeout(90000);
 
   // Open the website
-  await page.goto('https://www.testing101.net/');
-
-  await page.pause();
+  // await page.goto('https://www.testing101.net/');
+  await page.goto (URLs.pageLinkHomePage);
 
   // Read the Testing 101 password from the .env file
 const password = process.env.LOGIN_PASSWORD;

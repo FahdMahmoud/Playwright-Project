@@ -1,10 +1,12 @@
-const { test, expect } = require('@playwright/test');
+import{test,expect} from '@playwright/test';
+
+import {URLs} from '../../Common/Urls';
 
 // Login with Valid credentials (Email/Password)
 test('Xpath playwright Locators', async ({ page }) => {
 
   // Open the website
-  await page.goto('https://www.testing101.net/playwrightlocators');
+  await page.goto(URLs.pageLinkPlaywrightLocators);
 
   // Add 5 Sec of wait to ensure that the web page loads
   await page.waitForTimeout(3000);
@@ -85,8 +87,6 @@ const [termsPage] = await Promise.all([
 
   // Return focus to the original Playwright Locators page
   await page.bringToFront();
-
-
 
   // Locate the Submit button using attribute value
   // await page.locator('xpath=//button[@data-testid="buttonElement"]').click();
