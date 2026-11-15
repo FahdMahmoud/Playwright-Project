@@ -236,13 +236,13 @@ await buttonCartCheckout.click();
 //const paymentSubtotalText = await page.locator('xpath=//span[@class="sL_PmVr oeDECSi---typography-11-runningText oeDECSi---priority-7-primary s__2YaDIu"]').textContent();
 
 // Retrieve the payment subtotal using the stable total-row data-hook instead of generated class names
-const paymentSubtotalText = await page.locator('xpath=(//dd[@data-hook="total-row-value"])[1]').textContent();
+const paymentSubtotalText = await page.locator('xpath=//dl[@data-hook="TotalsSectionDataHooks.SubtotalRow"]//dd[@data-hook="total-row-value"]').textContent();
 
 // Retrieve the Total displayed in the payment-page order summary parent-child xpath
-const paymentTotalText = await page.locator('xpath=//dd[@class="sKFwcGY"]//span[@class="sL_PmVr oeDECSi---typography-11-runningText oeDECSi---priority-7-primary sLgNCkS"]').textContent();
+const paymentTotalText = await page.locator('xpath=//dd[@data-hook="total-row-value"]//span[@data-hook="TotalsSectionDataHooks.TotalRowValue"]').textContent();
 
 // Retrieve the total amount displayed next to the item name using attribute value
-const paymentItemTotalText = await page.locator('xpath=//span[@class="sL_PmVr oeDECSi---typography-11-runningText oeDECSi---priority-7-primary sRtIzXx"]').textContent();
+const paymentItemTotalText = await page.locator('xpath=//li[@data-hook="LineItemDataHooks.LineItemWrapper"]//span[@data-hook="LineItemDataHooks.Price"]').textContent();
 
 // Convert the payment-page Subtotal into a numeric value
 const paymentSubtotal = Number(paymentSubtotalText.replace(/[^0-9.]/g, ''));
@@ -275,7 +275,7 @@ await page.locator('xpath=//input[@aria-label="Email"]').fill(invalid_email);
 await page.locator('xpath=//input[@aria-label="Email"]').press('Tab');
 
 // Locate the email validation message using its XPath
-const invalidEmailError = page.locator('xpath=//div[@class="sAYdm06"]');
+const invalidEmailError = page.locator('xpath=//div[@data-hook="field-error-email"]');
 
 //Assertion
 // Verify that the relevant error message will appear when invalid email has entered
@@ -286,10 +286,10 @@ await expect(invalidEmailError).toHaveText('Enter an email address like example@
 await page.waitForTimeout(2000);
 
 // Clear the invalid email from the Email field
-await page.locator('xpath=//input[@aria-label="Email"]').clear();
+await page.locator('//input[@id="form-field-input-3208810e-3ba7-495a-8bb9-d3c567e2119f-TPAMultiSection_ltbvfekh-"]').clear();
 
 // Enter the valid email address in the Email field
-await page.locator('xpath=//input[@aria-label="Email"]').fill(valid_email);
+await page.locator('//input[@id="form-field-input-3208810e-3ba7-495a-8bb9-d3c567e2119f-TPAMultiSection_ltbvfekh-"]').fill(valid_email);
 
 // Store the First name value for reuse in later test steps and assertions
 const firstName = 'Fahd';
@@ -321,21 +321,20 @@ await page.locator('xpath=//input[@aria-label="Phone. Phone"]').clear();
 await page.locator('xpath=//input[@aria-label="Phone. Phone"]').fill('01000573212');
 
 // Open the Country/Region dropdown list
-await page.locator('xpath=//div[@data-hook="form-field-country"]//span[@class="sLKcrhS"] ').click();
+await page.locator('xpath=//div[@data-hook="form-field-country"]').click();
 
 // Select Egypt from the Country/Region list
-await page.locator('xpath=//div[@class="sflMztO" and text()="Egypt"]').click();
+await page.locator('xpath=//div[@id=":r2:-content_option-EG"]').click();
 
 await page.waitForTimeout(2000);
 
 // Locate the address field and Fill in "Haram" as a value in the Address field
-const addressField = page.locator('xpath=//div[@data-hook="form-field-addressLine"]//input');
+// Locate the active Address autocomplete field using its accessible role and name
+const addressField = page.getByRole('combobox', {name: 'Address',exact: true});
+//const addressField = page.locator('input[aria-label="Address"]:visible').last();
 
 // Verify that the Address input is visible and editable
-await expect(addressField).toBeEditable();
-
-// Click the Address input to give it focus
-await addressField.click();
+ await expect(addressField).toBeEditable({timeout: 10000});
 
 // Type "Haram" character by character to trigger autocomplete
 await addressField.pressSequentially('Haram', {delay: 200});
@@ -397,7 +396,7 @@ await page.waitForTimeout(2000);
 const checkoutItemPriceText = await page.locator('xpath=//div[@class="szfdWGy sAQ1iNx"]').textContent();
 
 // Retrieve the subtotal displayed in the checkout order summary
-const checkoutSubtotalText = await page.locator('xpath=//dd[@data-hook="total-row-value"] //span[@class="sL_PmVr oeDECSi---typography-11-runningText oeDECSi---priority-7-primary s__2YaDIu"]').textContent();
+const checkoutSubtotalText = await page.locator('xpath=//dd[@data-hook="total-row-value"] //span[@data-hook="totals-row-value-text"]').textContent();
 
 // Retrieve the total displayed in the checkout order summary
 const checkoutTotalText = await page.locator('xpath=//dd[@data-hook="total-row-value"] //span[@data-hook="TotalsSectionDataHooks.TotalRowValue"]').textContent();
@@ -473,7 +472,5 @@ await page.locator('xpath=//a[@class="Rs3riP" and text()="Continue Browsing"]').
 
 // Verify that the customer is redirected to the home page and the main page title is visible
 await expect(page.locator('xpath=//a//span[@class="wixui-rich-text__text" and text()="Software Testing 101"]')).toBeVisible();
-
-   await page.pause();
 
 });
