@@ -270,9 +270,9 @@ expect(cartQuantity).toBe(Number(selectedQuantity));
 const buttonCartCheckout = page.locator(cartPage.buttonCartCheckout);
 await buttonCartCheckout.click();
 
-// Customer Details Page ///////////////////////////////////////////
-
 ///////////////////////////////////////////////////////////
+
+// Customer Details Page ///////////////////////////////////////////
 
 // Assertion
 // Verify that the amount value appear in the payment screen is the same as that appear in the cart page 
@@ -307,11 +307,19 @@ expect(paymentTotal).toBeCloseTo(cartSubtotal, 2);
 // Verify that the amount next to the item name equals the cart Subtotal
 expect(paymentItemTotal).toBeCloseTo(cartSubtotal, 2);
 
+// We can use either the env file or class to store the test data 
+
 // Read the Valid email from the .env file
 const valid_email = process.env.Login_Valid_EMAIL;
 
 // Read the Invalid email from the .env file
 const invalid_email = process.env.Login_Invalid_EMAIL;
+
+// Store the First name value for reuse in later test steps and assertions
+const firstName = process.env.First_Name;
+
+// Store the Last name value for reuse in later test steps and assertions
+const lastName = process.env.Last_Name;
 
 // Enter invalid email address in the Email field
 await page.locator(customerDetailsPage.emailField).fill(invalid_email);
@@ -336,12 +344,6 @@ await page.locator(customerDetailsPage.emailField).clear();
 // Enter the valid email address in the Email field
 await page.locator(customerDetailsPage.emailField).fill(valid_email);
 
-// Store the First name value for reuse in later test steps and assertions
-const firstName = 'Fahd';
-
-// Store the Last name value for reuse in later test steps and assertions
-const lastName = 'Elshaikh';
-
 // Fill in the First name field using the stored value
 await page.locator(customerDetailsPage.firstNameField).fill(firstName);
 
@@ -349,7 +351,7 @@ await page.locator(customerDetailsPage.firstNameField).fill(firstName);
 await page.locator(customerDetailsPage.lastNameField).fill(lastName);
 
 // Enter an invalid phone number
-await page.locator(customerDetailsPage.phoneNumberField).fill('0100057321');
+await page.locator(customerDetailsPage.phoneNumberField).fill(process.env.Invalid_Phone);
 
 // Press Tab to move focus away from the Phone field and trigger validation
 await page.locator(customerDetailsPage.phoneNumberField).press('Tab');
@@ -363,7 +365,7 @@ await expect(page.locator(customerDetailsPage.invalidPhoneError)).toBeVisible();
 await page.locator(customerDetailsPage.phoneNumberField).clear();
 
 // Replace the invalid phone number with a valid phone number
-await page.locator(customerDetailsPage.phoneNumberField).fill('01000573212');
+await page.locator(customerDetailsPage.phoneNumberField).fill(process.env.Valid_Phone);
 
 // Open the Country/Region dropdown list
 await page.locator(customerDetailsPage.countryField).click();
@@ -430,7 +432,7 @@ await page.waitForTimeout(2000);
 //await page.locator('xpath=//input[@class="sCeK20F" and @value="Giza"]').click();
 
 // Fill in the Zip / Postal code field
-await page.locator(customerDetailsPage.zipCodeField).fill('9999');
+await page.locator(customerDetailsPage.zipCodeField).fill(process.env.Zip_Code);
 
 // Click the Continue button after entering the Customer Details "before save" 
 await page.locator(customerDetailsPage.buttonContinueBeforeSaveCD).click();
