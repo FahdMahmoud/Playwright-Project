@@ -11,7 +11,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // Purchase flow using valid data in the payment screen
-test.only('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
+test('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
 
   // Allow the complete test to run for a maximum of 90 seconds This controls the complete test:
   test.setTimeout(90000);
