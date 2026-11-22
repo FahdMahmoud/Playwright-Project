@@ -19,7 +19,7 @@ import {pageOrderConfirmation} from '../../PageObjects/PLPpageLocators';
 
 
 // Purchase flow using valid data in the payment screen
-test.only('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
+test('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
 
 // Home page ////////////////////////////////////////
 

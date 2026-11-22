@@ -74,7 +74,7 @@ await expect(page.getByTestId('handle-button')).toBeVisible();
   });*/
 
   // Display a success message after the login verification passes
-console.log('Test passed: Login with valid creadentials was successful.');
+  console.log('Test passed: Login with valid creadentials was successful.');
 
   // Pause the script for dubugging purposes
   // await page.pause()
