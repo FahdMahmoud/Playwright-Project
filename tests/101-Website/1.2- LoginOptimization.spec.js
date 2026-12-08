@@ -101,7 +101,7 @@ dotenv.config();
   await loginButton.click();
 
   // Assertion: Check if "fahd.tiger202" account menu is visable after login
-  await expect(page.locator(homePage.linkUserNmae)).toBeVisible();
+  await expect(page.locator(homePage.myAccountButton)).toBeVisible();
 
   // Display a success message after the login verification passes
   console.log('Test passed: Login with valid creadentials TC is Passed.');

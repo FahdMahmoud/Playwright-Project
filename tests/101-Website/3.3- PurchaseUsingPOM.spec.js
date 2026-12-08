@@ -23,7 +23,7 @@ test('E2E Purchase Flow with Xpath Locator', async ({ page }) => {
 
 // Home page ////////////////////////////////////////
 
-  // Allow the complete test to run for a maximum of 90 seconds This controls the complete test:
+ // Allow the complete test to run for a maximum of 90 seconds This controls the complete test:
   test.setTimeout(90000);
 
   // Set a large desktop viewport before opening the website
